@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIPHER_TERMINAL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scanlines"></div>
+    
+    <div class="container">
+        <header>
+            <h1 class="glitch" data-text="CIPHER_TERMINAL">CIPHER_TERMINAL</h1>
+            <p class="subtitle">// CLASSIFIED ENCRYPTION SYSTEM //</p>
+        </header>
+
+        <div class="terminal">
+            <div class="terminal-header">
+                <span class="status-indicator"></span>
+                <span class="terminal-title">SECURE_CHANNEL_ACTIVE</span>
+            </div>
+
+            <div class="terminal-body">
+                <!-- Cipher Selection -->
+                <div class="control-group">
+                    <label for="cipherSelect">&gt; SELECT_CIPHER:</label>
+                    <select id="cipherSelect">
+                        <option value="caesar">CAESAR_SHIFT</option>
+                        <option value="vigenere">VIGENERE_CIPHER</option>
+                        <option value="morse">MORSE_CODE</option>
+                        <option value="base64">BASE64_ENCODE</option>
+                        <option value="rot13">ROT13_TRANSFORM</option>
+                    </select>
+                </div>
+
+                <!-- Key Input (shown for Caesar and Vigenère) -->
+                <div class="control-group" id="keyGroup">
+                    <label for="keyInput">&gt; ENCRYPTION_KEY:</label>
+                    <input type="text" id="keyInput" placeholder="Enter key or shift value">
+                </div>
+
+                <!-- Mode Toggle -->
+                <div class="control-group">
+                    <label>&gt; MODE:</label>
+                    <div class="toggle-group">
+                        <button id="encodeBtn" class="mode-btn active">ENCODE</button>
+                        <button id="decodeBtn" class="mode-btn">DECODE</button>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="control-group">
+                    <label for="inputText">&gt; INPUT_MESSAGE:</label>
+                    <textarea id="inputText" placeholder="Enter your message here..."></textarea>
+                </div>
+
+                <!-- Process Button -->
+                <button id="processBtn" class="process-btn">
+                    <span class="btn-text">EXECUTE</span>
+                </button>
+
+                <!-- Output Area -->
+                <div class="control-group">
+                    <label for="outputText">&gt; OUTPUT:</label>
+                    <div class="output-wrapper">
+                        <textarea id="outputText" readonly placeholder="Processed message will appear here..."></textarea>
+                        <button id="copyBtn" class="copy-btn" title="Copy to clipboard">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p class="footer-text">SYSTEM_STATUS: <span class="status-ok">OPERATIONAL</span></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
